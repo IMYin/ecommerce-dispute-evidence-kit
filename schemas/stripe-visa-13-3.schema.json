@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/IMYin/ecommerce-dispute-evidence-kit/blob/main/schemas/stripe-visa-13-3.schema.json",
+  "title": "Stripe & Visa Reason Code 13.3 Hardware Dispute Packet",
+  "description": "Structured pre-flight evidence specification compliant with Stripe <= 4.5 MB, Mastercard <= 19 pages, single-submission rules, and non-accusatory VeriClaim state labels.",
+  "type": "object",
+  "required": [
+    "order_id",
+    "reason_code",
+    "bundle_bytes",
+    "pdf_page_count",
+    "objective_capture_status",
+    "stripe_slots",
+    "biometric_capture_disabled"
+  ],
+  "properties": {
+    "order_id": { "type": "string", "minLength": 1 },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "amount_disputed": { "type": "number", "minimum": 0 },
+    "reason_code": {
+      "type": "string",
+      "enum": ["visa_13_3", "mastercard_4853", "paypal_snad", "amex_not_as_described"]
+    },
+    "note_ce_3_0_excluded": {
+      "type": "boolean",
+      "const": true,
+      "description": "Visa CE 3.0 applies only to 10.4 card-absent fraud and never to 13.3 defective/not-as-described disputes."
+    },
+    "bundle_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4718592
+    },
+    "pdf_page_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 19
+    },
+    "contains_external_video_or_links": { "type": "boolean", "const": false },
+    "biometric_capture_disabled": { "type": "boolean", "const": true },
+    "objective_capture_status": {
+      "type": "string",
+      "enum": [
+        "Verified Live Capture",
+        "Pending Standard Return",
+        "Unverified Link Timeout (48h)"
+      ]
+    },
+    "stripe_slots": {
+      "type": "object",
+      "required": [
+        "product_description",
+        "refund_policy",
+        "refund_policy_disclosure",
+        "shipping_tracking_number",
+        "customer_communication",
+        "shipping_documentation"
+      ],
+      "properties": {
+        "product_description": { "type": "string", "minLength": 10 },
+        "refund_policy": { "type": "string", "minLength": 5 },
+        "refund_policy_disclosure": { "type": "string", "minLength": 5 },
+        "shipping_tracking_number": { "type": "string", "minLength": 4 },
+        "customer_communication": { "type": "string", "minLength": 10 },
+        "shipping_documentation": { "type": "string", "minLength": 10 }
+      }
+    }
+  }
+}

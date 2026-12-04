@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/IMYin/ecommerce-dispute-evidence-kit/blob/main/schemas/ups-fedex-claim.schema.json",
+  "title": "UPS 7-Photo (BMC Stamp) & FedEx Carrier Damage Claim Schema",
+  "description": "Validates carrier filing deadlines and mandatory packaging inspection requirements.",
+  "type": "object",
+  "required": [
+    "carrier",
+    "tracking_number",
+    "anchor_date_utc",
+    "filing_window_days",
+    "original_packaging_retained",
+    "photos"
+  ],
+  "properties": {
+    "carrier": {
+      "type": "string",
+      "enum": ["ups_standard", "fedex_us_domestic", "fedex_international"]
+    },
+    "tracking_number": { "type": "string", "minLength": 6 },
+    "anchor_date_utc": {
+      "type": "string",
+      "format": "date",
+      "description": "Delivery date for UPS / FedEx International; Shipment date for FedEx US Domestic."
+    },
+    "filing_window_days": {
+      "type": "integer",
+      "enum": [21, 60]
+    },
+    "original_packaging_retained": { "type": "boolean", "const": true },
+    "no_repair_before_inspection": { "type": "boolean", "const": true },
+    "serial_number": { "type": "string" },
+    "photos": {
+      "type": "object",
+      "required": [
+        "item_inside_box_as_packed",
+        "close_up_item_damage",
+        "internal_cushioning_material",
+        "shipping_label_visible",
+        "bottom_bmc_manufacturer_stamp",
+        "outer_box_dimensions",
+        "opposite_box_angles_and_invoice"
+      ],
+      "properties": {
+        "item_inside_box_as_packed": { "type": "string", "minLength": 1 },
+        "close_up_item_damage": { "type": "string", "minLength": 1 },
+        "internal_cushioning_material": { "type": "string", "minLength": 1 },
+        "shipping_label_visible": { "type": "string", "minLength": 1 },
+        "bottom_bmc_manufacturer_stamp": { "type": "string", "minLength": 1 },
+        "outer_box_dimensions": { "type": "string", "minLength": 1 },
+        "opposite_box_angles_and_invoice": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
